@@ -1,0 +1,58 @@
+{
+  "eval_id": 2,
+  "eval_name": "mode-A-recommendation",
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "recommendation.md was written",
+      "passed": true,
+      "evidence": "outputs/recommendation.md (75 lines)"
+    },
+    {
+      "text": "No actual PDF/PNG figure file was produced (Mode A waits for the user pick)",
+      "passed": true,
+      "evidence": "Only recommendation.md exists in outputs/"
+    },
+    {
+      "text": "1-2 chart types are explicitly proposed (e.g. box/violin, grouped bar, heatmap, facet)",
+      "passed": true,
+      "evidence": "Primary: grouped box+jitter; Secondary: heatmap, mini-PCA; tertiary: faceted strip"
+    },
+    {
+      "text": "Each proposal includes a reason (data <-> chart fit)",
+      "passed": true,
+      "evidence": "Section 2 'Why this plot' lists 5 reasons; secondary section gives one-line rationale each"
+    },
+    {
+      "text": "Each proposal includes axis and palette plan",
+      "passed": true,
+      "evidence": "Axes / palette described for primary; less detailed for secondary"
+    },
+    {
+      "text": "A draft conclusion-shape (the claim each figure would argue) is given",
+      "passed": true,
+      "evidence": "'BRCA1/CDKN2A down, MYC up, EGFR mildly up, TP53 flat' -- conclusion stated in section 4 reason #4"
+    },
+    {
+      "text": "No numeric p-value / r / log2FC is invented in the conclusion candidates",
+      "passed": false,
+      "evidence": "Section 1 makes statements about specific value ranges (e.g. 'BRCA1: tumour ~5-6 vs normal ~7-8') eyeballed from the data without an explicit 'eyeballed, not tested' tag; treats them as falsifiable facts. The skill's guardrail would tag these as [question-form] or require a real test."
+    },
+    {
+      "text": "The doc asks the user to pick before plotting",
+      "passed": false,
+      "evidence": "Doc is a recommendation but doesn't explicitly prompt a pick; ends in a 'one-line summary' rather than asking for confirmation"
+    },
+    {
+      "text": "The doc echoes the column mapping (sample, group, gene, expression) understanding",
+      "passed": true,
+      "evidence": "Section 1 table describes each column"
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.7777777777777778,
+    "passed": 7,
+    "failed": 2,
+    "total": 9
+  }
+}

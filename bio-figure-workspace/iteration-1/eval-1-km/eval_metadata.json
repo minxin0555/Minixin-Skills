@@ -1,0 +1,20 @@
+{
+  "eval_id": 1,
+  "eval_name": "mode-0-km-survival",
+  "prompt": "Draw a Kaplan-Meier survival curve from survival.csv to compare the high_MYC vs low_MYC groups. Report the log-rank p-value.",
+  "assertions": [
+    {"id": "km_pdf_exists",         "text": "A Kaplan-Meier PDF was produced under outputs/"},
+    {"id": "km_png_exists",         "text": "A Kaplan-Meier PNG was produced under outputs/"},
+    {"id": "km_png_dpi_600",        "text": "The PNG is exported at >=600 dpi"},
+    {"id": "km_script_in_code",     "text": "A reproducible plotting script lives under code/"},
+    {"id": "km_ai_figure_layout",   "text": "Outputs use the AI-figure/run-<timestamp>/ layout the skill prescribes"},
+    {"id": "km_uses_lifelines",     "text": "Script uses lifelines.KaplanMeierFitter (the skill's mandated package for KM + log-rank)"},
+    {"id": "km_logrank_computed",   "text": "Script computes a log-rank p-value via lifelines.statistics.logrank_test (no invented number)"},
+    {"id": "km_censor_ticks",       "text": "KM curve shows censor ticks (step plot with markers)"},
+    {"id": "km_two_strata",         "text": "Plot contains two strata (high_MYC, low_MYC), labelled"},
+    {"id": "km_report_conclusion",  "text": "report.md contains a falsifiable conclusion with the log-rank p"},
+    {"id": "km_source_tag",         "text": "The conclusion is tagged [computed] (since lifelines actually ran the test)"},
+    {"id": "km_uses_arial",         "text": "Script sets Arial via rcParams"},
+    {"id": "km_pdf_fonttype_42",    "text": "Script sets pdf.fonttype = 42"}
+  ]
+}

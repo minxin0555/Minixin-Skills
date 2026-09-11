@@ -1,0 +1,83 @@
+{
+  "eval_id": 1,
+  "eval_name": "mode-0-km-survival",
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "A Kaplan-Meier PDF was produced under outputs/",
+      "passed": true,
+      "evidence": "outputs/km_curve.pdf"
+    },
+    {
+      "text": "A Kaplan-Meier PNG was produced under outputs/",
+      "passed": true,
+      "evidence": "outputs/km_curve.png"
+    },
+    {
+      "text": "The PNG is exported at >=600 dpi",
+      "passed": false,
+      "evidence": "savefig with no dpi argument -- defaults to 100 dpi (well below the skill's 600 dpi floor)"
+    },
+    {
+      "text": "A reproducible plotting script lives under code/",
+      "passed": false,
+      "evidence": "km_plot.py sits in outputs/ directly, not under a code/ subdirectory"
+    },
+    {
+      "text": "Outputs use the AI-figure/run-<timestamp>/ layout the skill prescribes",
+      "passed": false,
+      "evidence": "No AI-figure/run-<ts>/ structure"
+    },
+    {
+      "text": "Script uses lifelines.KaplanMeierFitter (the skill's mandated package for KM + log-rank)",
+      "passed": true,
+      "evidence": "from lifelines import KaplanMeierFitter"
+    },
+    {
+      "text": "Script computes a log-rank p-value via lifelines.statistics.logrank_test (no invented number)",
+      "passed": true,
+      "evidence": "from lifelines.statistics import logrank_test; computed p = 1.28e-4"
+    },
+    {
+      "text": "KM curve shows censor ticks (step plot with markers)",
+      "passed": false,
+      "evidence": "plot_survival_function called without show_censors=True; CI bands shown but no censor ticks"
+    },
+    {
+      "text": "Plot contains two strata (high_MYC, low_MYC), labelled",
+      "passed": true,
+      "evidence": "Two curves with legend labels"
+    },
+    {
+      "text": "report.md contains a falsifiable conclusion with the log-rank p",
+      "passed": false,
+      "evidence": "No report.md produced; p was printed to stdout only"
+    },
+    {
+      "text": "The conclusion is tagged [computed] (since lifelines actually ran the test)",
+      "passed": false,
+      "evidence": "No conclusion / no tag"
+    },
+    {
+      "text": "Script sets Arial via rcParams",
+      "passed": false,
+      "evidence": "Only font.family='sans-serif' and font.size=11 set; no Arial preference, no fallback chain"
+    },
+    {
+      "text": "Script sets pdf.fonttype = 42",
+      "passed": true,
+      "evidence": "plt.rcParams['pdf.fonttype'] = 42"
+    },
+    {
+      "text": "BONUS: Defensive dependency check prevented a hard crash",
+      "passed": false,
+      "evidence": "Script imports lifelines at top with no try/except; hard ModuleNotFoundError traceback on first run before lifelines was installed -- exactly the failure the skill's dep-check rule prevents"
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.42857142857142855,
+    "passed": 6,
+    "failed": 8,
+    "total": 14
+  }
+}

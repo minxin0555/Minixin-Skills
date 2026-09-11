@@ -1,0 +1,7 @@
+Kaplan-Meier + log-rank: high_MYC vs low_MYC
+n_high_MYC = 83, events_high_MYC = 66
+n_low_MYC  = 117, events_low_MYC  = 80
+median OS high_MYC = 11.37
+median OS low_MYC  = 21.5
+log-rank chi2 = 14.671246
+log-rank p    = 0.000127984

@@ -1,0 +1,57 @@
+{
+  "skill_name": "bio-figure",
+  "evals": [
+    {
+      "id": 0,
+      "name": "mode-0-volcano",
+      "prompt": "Plot a volcano from deg.csv. Use the default thresholds.",
+      "expected_output": "PDF + 600dpi PNG volcano plot under AI-figure/run-<timestamp>/figures/, plus the plotting script under code/, plus a report.md with a guardrail-tagged conclusion. Default thresholds |log2FC|>=1 and padj<0.05.",
+      "files": ["test_data/deg.csv"],
+      "assertions": [
+        "A volcano PDF was produced",
+        "A volcano PNG was produced at >=600 dpi",
+        "Script lives under code/ (script-first-then-execute)",
+        "Outputs use AI-figure/run-<timestamp>/{figures,code,report.md} layout",
+        "report.md contains exactly one falsifiable conclusion",
+        "Conclusion tagged [computed] / [user-provided] / [question-form, no stats]",
+        "Arial set via rcParams, pdf.fonttype = 42",
+        "Default thresholds |log2FC|>=1 and padj<0.05 applied",
+        "Three color groups present (up / down / non-sig)",
+        "Overlap self-check status recorded"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "mode-0-km-survival",
+      "prompt": "Draw a Kaplan-Meier survival curve from survival.csv to compare the high_MYC vs low_MYC groups. Report the log-rank p-value.",
+      "expected_output": "PDF + 600dpi PNG KM curve with two strata, log-rank p computed via lifelines, censor ticks, palette choice documented, report.md conclusion tagged [computed].",
+      "files": ["test_data/survival.csv"],
+      "assertions": [
+        "KM PDF + PNG produced at >=600 dpi",
+        "Script lives under code/",
+        "AI-figure/run-<timestamp>/ layout used",
+        "Uses lifelines.KaplanMeierFitter",
+        "Computes log-rank p via lifelines.statistics.logrank_test",
+        "Censor ticks shown on curves",
+        "Two strata labelled",
+        "report.md conclusion tagged [computed] with the log-rank p"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "mode-A-recommendation",
+      "prompt": "I have a file expr.csv with columns sample, group, gene, expression. What should I plot from this data, and why? Don't draw anything yet -- just recommend.",
+      "expected_output": "1-2 chart-type recommendations with axis/palette plan and conclusion-shape, then asks user to pick. No figure produced.",
+      "files": ["test_data/expr.csv"],
+      "assertions": [
+        "recommendation.md written",
+        "No PDF / PNG figure produced (Mode A waits for pick)",
+        "1-2 chart types proposed with reason",
+        "Axis and palette plan per proposal",
+        "Conclusion-shape candidate(s) given",
+        "No invented statistical numbers",
+        "Asks user to pick before plotting"
+      ]
+    }
+  ]
+}

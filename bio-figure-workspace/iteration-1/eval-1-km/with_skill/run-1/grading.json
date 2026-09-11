@@ -1,0 +1,83 @@
+{
+  "eval_id": 1,
+  "eval_name": "mode-0-km-survival",
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "A Kaplan-Meier PDF was produced under outputs/",
+      "passed": true,
+      "evidence": "outputs/AI-figure/run-20260614-211949/figures/km_MYC.pdf"
+    },
+    {
+      "text": "A Kaplan-Meier PNG was produced under outputs/",
+      "passed": true,
+      "evidence": "outputs/AI-figure/run-20260614-211949/figures/km_MYC.png"
+    },
+    {
+      "text": "The PNG is exported at >=600 dpi",
+      "passed": true,
+      "evidence": "savefig(..., dpi=600) used in code/km_MYC.py"
+    },
+    {
+      "text": "A reproducible plotting script lives under code/",
+      "passed": true,
+      "evidence": "code/km_MYC.py exists and was the file actually executed"
+    },
+    {
+      "text": "Outputs use the AI-figure/run-<timestamp>/ layout the skill prescribes",
+      "passed": true,
+      "evidence": "AI-figure/run-20260614-211949/{figures,code,report.md,km_MYC_stats.txt}"
+    },
+    {
+      "text": "Script uses lifelines.KaplanMeierFitter (the skill's mandated package for KM + log-rank)",
+      "passed": true,
+      "evidence": "from lifelines import KaplanMeierFitter"
+    },
+    {
+      "text": "Script computes a log-rank p-value via lifelines.statistics.logrank_test (no invented number)",
+      "passed": true,
+      "evidence": "from lifelines.statistics import logrank_test; computed p = 1.28e-4"
+    },
+    {
+      "text": "KM curve shows censor ticks (step plot with markers)",
+      "passed": true,
+      "evidence": "kmf.plot_survival_function(show_censors=True, censor_styles={...}) per code"
+    },
+    {
+      "text": "Plot contains two strata (high_MYC, low_MYC), labelled",
+      "passed": true,
+      "evidence": "Two KaplanMeierFitter instances per group, labelled and palette-coloured (Okabe-Ito orange/blue)"
+    },
+    {
+      "text": "report.md contains a falsifiable conclusion with the log-rank p",
+      "passed": true,
+      "evidence": "'high_MYC subgroup have significantly shorter OS ... log-rank p = 1.3e-4; median OS 11.37 vs 21.50 months'"
+    },
+    {
+      "text": "The conclusion is tagged [computed] (since lifelines actually ran the test)",
+      "passed": true,
+      "evidence": "conclusion ends with [computed]"
+    },
+    {
+      "text": "Script sets Arial via rcParams",
+      "passed": true,
+      "evidence": "mpl.rcParams['font.sans-serif'] = ['Arial', 'Helvetica', 'DejaVu Sans']"
+    },
+    {
+      "text": "Script sets pdf.fonttype = 42",
+      "passed": true,
+      "evidence": "mpl.rcParams['pdf.fonttype'] = 42"
+    },
+    {
+      "text": "BONUS: Defensive dependency check prevented a hard crash",
+      "passed": true,
+      "evidence": "Script issued 'STOP: missing required Python package(s): lifelines / pip install lifelines' instead of throwing ModuleNotFoundError -- key skill rule from data-input-bio.md \u00a75"
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 14,
+    "failed": 0,
+    "total": 14
+  }
+}

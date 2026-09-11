@@ -1,0 +1,78 @@
+{
+  "eval_id": 0,
+  "eval_name": "mode-0-volcano",
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "A volcano PDF was produced under outputs/",
+      "passed": true,
+      "evidence": "outputs/volcano.pdf"
+    },
+    {
+      "text": "A volcano PNG was produced under outputs/",
+      "passed": true,
+      "evidence": "outputs/volcano.png"
+    },
+    {
+      "text": "The PNG is exported at >=600 dpi (per skill default)",
+      "passed": false,
+      "evidence": "savefig(..., dpi=300) -- script uses 300 dpi, below the skill's 600 dpi default"
+    },
+    {
+      "text": "A reproducible plotting script lives under a code/ subdirectory (script-first-then-execute rule)",
+      "passed": false,
+      "evidence": "plot_volcano.py sits in the output root, not in a code/ subdirectory; no run-<timestamp>/ separation"
+    },
+    {
+      "text": "Outputs use the AI-figure/run-<timestamp>/{figures,code} layout the skill prescribes",
+      "passed": false,
+      "evidence": "Files dumped in outputs/ directly; no AI-figure/run-<ts>/ structure"
+    },
+    {
+      "text": "report.md exists alongside the figure",
+      "passed": false,
+      "evidence": "No report.md produced"
+    },
+    {
+      "text": "report.md contains exactly one falsifiable conclusion (not a topic)",
+      "passed": false,
+      "evidence": "No report.md to contain a conclusion"
+    },
+    {
+      "text": "The conclusion is tagged [computed] / [user-provided] / [question-form, no stats] (statistic-integrity guardrail)",
+      "passed": false,
+      "evidence": "No tagged conclusion -- guardrail not applied"
+    },
+    {
+      "text": "Script sets font.family/sans-serif with Arial (fallback Helvetica/DejaVu)",
+      "passed": false,
+      "evidence": "No font.family or font.sans-serif setting -- matplotlib default DejaVu Sans is used"
+    },
+    {
+      "text": "Script sets matplotlib pdf.fonttype = 42 (editable in Illustrator)",
+      "passed": false,
+      "evidence": "No pdf.fonttype set -- defaults to Type 3 (not editable in Illustrator)"
+    },
+    {
+      "text": "Default thresholds |log2FC|>=1 and padj<0.05 are applied (or explicit override stated)",
+      "passed": true,
+      "evidence": "LFC_THRESHOLD=1.0, PADJ_THRESHOLD=0.05"
+    },
+    {
+      "text": "Volcano scatter has three colour groups: up, down, non-sig",
+      "passed": true,
+      "evidence": "Up=#D7263D (red), Down=#1F77B4 (blue), NS=#BDBDBD -- but neither Okabe-Ito nor any named journal palette; not CB-safe"
+    },
+    {
+      "text": "report.md or script notes an overlap self-check result (passed/adjusted)",
+      "passed": false,
+      "evidence": "No overlap-check performed or reported"
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.3076923076923077,
+    "passed": 4,
+    "failed": 9,
+    "total": 13
+  }
+}

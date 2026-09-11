@@ -31,6 +31,20 @@ The skill is especially useful for:
 - deciding where to install missing packages
 - keeping project environments isolated and reproducible
 
+### `sci-translation-coach`
+
+A scientific-English (SCI) translation coach for English→Chinese.
+
+Use it when you give an English science passage (usually a paper abstract) **plus your own Chinese translation** and want feedback that improves your translation skill — not a replacement translation.
+
+The skill produces a 3-part Chinese review written into the project's `翻译/` folder:
+
+- five-dimension scoring (准确性 / 专业术语 / 中文表达 / 逻辑结构 / 科技论文语言风格)
+- sentence-by-sentence critique (原文 / 我的翻译 / 存在的问题 / 更推荐的译法 / 修改原因) with severity tags for meaning-distorting errors
+- a summary of recurring mistakes, habits to keep, and next-time advice
+
+It also appends the round's problem words to an error-log glossary (`单词.md`), marking the words actually mistranslated so the file doubles as a 错题本. It never rewrites a good rendering just to change it.
+
 ## Directory Layout
 
 ```text
@@ -41,6 +55,10 @@ The skill is especially useful for:
 │   └── scripts/
 ├── conda-env-selector/
 │   └── SKILL.md
+├── sci-translation-coach/
+│   ├── SKILL.md
+│   ├── meta.json
+│   └── references/
 └── _backup/
 ```
 

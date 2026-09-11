@@ -1,0 +1,20 @@
+{
+  "eval_id": 0,
+  "eval_name": "mode-0-volcano",
+  "prompt": "Plot a volcano from deg.csv. Use the default thresholds.",
+  "assertions": [
+    {"id": "vol_pdf_exists",        "text": "A volcano PDF was produced under outputs/"},
+    {"id": "vol_png_exists",        "text": "A volcano PNG was produced under outputs/"},
+    {"id": "vol_png_dpi_600",       "text": "The PNG is exported at >=600 dpi (per skill default)"},
+    {"id": "vol_script_in_code",    "text": "A reproducible plotting script lives under a code/ subdirectory (script-first-then-execute rule)"},
+    {"id": "vol_ai_figure_layout",  "text": "Outputs use the AI-figure/run-<timestamp>/{figures,code} layout the skill prescribes"},
+    {"id": "vol_report_exists",     "text": "report.md exists alongside the figure"},
+    {"id": "vol_report_conclusion", "text": "report.md contains exactly one falsifiable conclusion (not a topic)"},
+    {"id": "vol_source_tag",        "text": "The conclusion is tagged [computed] / [user-provided] / [question-form, no stats] (statistic-integrity guardrail)"},
+    {"id": "vol_uses_arial",        "text": "Script sets font.family/sans-serif with Arial (fallback Helvetica/DejaVu)"},
+    {"id": "vol_pdf_fonttype_42",   "text": "Script sets matplotlib pdf.fonttype = 42 (editable in Illustrator)"},
+    {"id": "vol_thresholds_default","text": "Default thresholds |log2FC|>=1 and padj<0.05 are applied (or explicit override stated)"},
+    {"id": "vol_three_color_groups","text": "Volcano scatter has three colour groups: up, down, non-sig"},
+    {"id": "vol_overlap_note",      "text": "report.md or script notes an overlap self-check result (passed/adjusted)"}
+  ]
+}
