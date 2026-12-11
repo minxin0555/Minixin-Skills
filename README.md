@@ -4,62 +4,30 @@ This repository collects public Codex skills maintained for repeatable local AI 
 
 ## Public Skills
 
-### `bio-figure`
+### `igv-snapshot`
 
-Publication-grade single-figure generation for biology and bioinformatics work.
+Automated IGV (Integrative Genomics Viewer) screenshot workflow for AI agents.
 
-Use it for common scientific plots such as volcano plots, DEG heatmaps, UMAP/PCA/t-SNE, Kaplan-Meier curves, ROC/PR curves, GO/KEGG/GSEA enrichment plots, Manhattan/QQ plots, correlation matrices, box/violin plots with significance, MA plots, and forest plots.
+Use it when an agent needs to render genomic loci from BAM, CRAM, VCF, BED, or BigWig tracks into legible PNG snapshots and generate a `review_session.xml` for later manual inspection in desktop IGV.
 
 The skill emphasizes:
 
-- one figure supporting one clear conclusion
-- statistic-integrity checks
-- reproducible plotting code
-- PDF and high-resolution PNG export
-- journal-style and colorblind-aware palettes
-
-### `conda-env-selector`
-
-A conda environment selection workflow for running Python code safely.
-
-Use it before executing Python scripts, notebooks, apps, or analysis code that depends on third-party packages. It helps decide whether to use a project-specific environment, a shared general environment, or a newly created environment, while avoiding accidental installs into `base`.
-
-The skill is especially useful for:
-
-- running Python projects with dependencies
-- handling `ModuleNotFoundError` or `ImportError`
-- deciding where to install missing packages
-- keeping project environments isolated and reproducible
-
-### `sci-translation-coach`
-
-A scientific-English (SCI) translation coach for English→Chinese.
-
-Use it when you give an English science passage (usually a paper abstract) **plus your own Chinese translation** and want feedback that improves your translation skill — not a replacement translation.
-
-The skill produces a 3-part Chinese review written into the project's `翻译/` folder:
-
-- five-dimension scoring (准确性 / 专业术语 / 中文表达 / 逻辑结构 / 科技论文语言风格)
-- sentence-by-sentence critique (原文 / 我的翻译 / 存在的问题 / 更推荐的译法 / 修改原因) with severity tags for meaning-distorting errors
-- a summary of recurring mistakes, habits to keep, and next-time advice
-
-It also appends the round's problem words to an error-log glossary (`单词.md`), marking the words actually mistranslated so the file doubles as a 错题本. It never rewrites a good rendering just to change it.
+- isolated, port-free headless execution (port-free `Xvnc`, bundled JDK, temporary `igvDirectory`, `PORT_ENABLED=false`)
+- high-readability defaults via pre-seeded `prefs.properties` and a Session XML template (enlarged fonts, fixed coverage height, `EXPANDED` / `THIRD_GEN` long-read styling, `maxPanelHeight 860`)
+- two-scale windowing (overview `±10 kb` and bounded detail view) with adaptive downsampling for extreme-depth loci
+- a clear fallback ladder from isolated batch runs to simpler wrappers (`xvfb-run` / `igv.sh`) and finally the official IGV MCP (`igvteam/igv-mcp`)
 
 ## Directory Layout
 
 ```text
 .
-├── bio-figure/
-│   ├── SKILL.md
-│   ├── references/
-│   └── scripts/
-├── conda-env-selector/
-│   └── SKILL.md
-├── sci-translation-coach/
-│   ├── SKILL.md
-│   ├── meta.json
-│   └── references/
+├── science/
+├── tools/
+│   └── igv-snapshot/
 └── _backup/
+    ├── science/
+    └── tools/
+        └── igv-snapshot/
 ```
 
 ## Skill Format
@@ -86,6 +54,6 @@ Versions are tracked in `SKILL.md`.
 
 ## Backups
 
-Version snapshots are stored under `_backup/<skill-name>/<skill-name>_v<version>/`.
+Version snapshots are stored under `_backup/<category>/<skill-name>/<skill-name>_v<version>/`.
 
 Each backup snapshot should represent the completed version of that skill and include a `CHANGELOG.md` when update details are known.

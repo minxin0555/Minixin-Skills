@@ -2,21 +2,15 @@
 .DS_Store
 
 # Novel-related skills
-/ai-long-novel-writing/
-/ai-manju-script/
-/ai-novel-*/
-/nvpin-*/
+/novel/
 
 # Backups for novel-related skills
-/_backup/ai-long-novel-writing/
-/_backup/ai-manju-script/
-/_backup/ai-novel-*/
-/_backup/nvpin-*/
+/_backup/novel/
 
 # Temporary workspace
 /temp/
-/ai-manju-script-workspace/
-/conda-env-selector-workspace/
+/novel/*-workspace/
+/tools/*-workspace/
 
 # Local workflow notes
 /WORKFLOW.md

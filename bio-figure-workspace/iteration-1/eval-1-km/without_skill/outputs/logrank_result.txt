@@ -1,5 +1,0 @@
-Log-rank test (high_MYC vs low_MYC)
-n(high_MYC) = 83, events = 66
-n(low_MYC)  = 117, events = 80
-test_statistic = 14.671246
-p_value = 0.000127984
